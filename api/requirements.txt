@@ -3,10 +3,12 @@ uvicorn==0.30.0
 python-jose[cryptography]==3.3.0
 passlib[bcrypt]==1.7.4
 python-multipart==0.0.9
-pyserial==3.5
 websockets==12.0
 pydantic==2.7.0
 numpy
-torch
 httpx
 groq
+# Note: Chronos and Torch are large. If deployment still fails, 
+# we may need to disable early-prediction features for Vercel.
+torch --index-url https://download.pytorch.org/whl/cpu
+chronos-forecasting
