@@ -8,7 +8,3 @@ pydantic==2.7.0
 numpy
 httpx
 groq
-# Note: Chronos and Torch are large. If deployment still fails, 
-# we may need to disable early-prediction features for Vercel.
-torch --index-url https://download.pytorch.org/whl/cpu
-chronos-forecasting

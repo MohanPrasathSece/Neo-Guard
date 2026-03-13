@@ -1013,15 +1013,16 @@ async def ws_endpoint(websocket: WebSocket, patient_id: str):
     except WebSocketDisconnect:
         manager.disconnect(patient_id, websocket)
 
-app.include_router(router)
-
-@app.get("/")
+@router.get("/")
 async def root():
     return {
         "status":   "NeoGuard API v3.0 — Fully Integrated",
-        "docs":     "/docs",
+        "docs":     "/api/docs",
         "patients": len(PATIENTS),
-        "pipeline": "SQI -> Chronos-Bolt -> CDR (AND+Persist+Cooldown) -> XAI -> Telegram/WhatsApp -> WebSocket",
+        "pipeline": "SQI -> CDR (AND+Persist+Cooldown) -> XAI -> Telegram/WhatsApp -> WebSocket",
         "chronos":  CHRONOS_AVAILABLE,
         "esp32":    ESP32_PORT is not None,
+        "note": "Chronos-Bolt disabled for Serverless compatibility."
     }
+
+app.include_router(router)
